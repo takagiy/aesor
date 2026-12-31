@@ -122,3 +122,24 @@ tip.with(black).draw(&setting, &mut img);
 ```
 
 </details>
+
+## Shadows
+
+`Layers` keeps drop shadows and bodies in separate images. Put all shadows below all bodies, and no shadow falls on a neighbor.
+
+```rust
+let shadow = DropShadow {
+    offset: point(0., 6.),
+    softness: 4.,
+    color: Rgba([0, 0, 0, 110]),
+};
+
+let mut layers = Layers::new(300, 300);
+layers.drop_shadow(&key, &shadow);
+layers.draw(&key.with(white), &setting);
+
+layers.shadow.save("key-shadow.png")?;
+layers.body.save("key.png")?;
+// or both in one image
+layers.merge().save("key-with-shadow.png")?;
+```
