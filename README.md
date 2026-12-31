@@ -143,3 +143,13 @@ layers.body.save("key.png")?;
 // or both in one image
 layers.merge().save("key-with-shadow.png")?;
 ```
+
+## Lights
+
+`Material` only reflects light. `Glow` lets a shape shine by itself: one without softness for the lamp, soft ones for the light that spills over its edge.
+
+```rust
+let white = Rgba([255, 255, 255, 255]);
+layers.glow(&lamp, &Glow { softness: 0., color: white });
+layers.glow(&lamp, &Glow { softness: 12., color: white });
+```
